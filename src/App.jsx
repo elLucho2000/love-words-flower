@@ -226,13 +226,13 @@ export default function App() {
         key={replay}
         dpr={[1, 1.5]}
         gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
-        camera={{ position: [7.5, 3.2, 10.5], fov: 39, near: 0.1, far: 120 }}
+        camera={{ position: [7.5, 14, 10.5], fov: 42, near: 0.1, far: 120 }}
         onCreated={({ gl }) => { gl.setClearColor('#08040b', 1) }}
       >
         <color attach="background" args={['#08040b']} />
         <fog attach="fog" args={['#08040b', 12, 32]} />
         <FlowerScene replay={replay} />
-        <OrbitControls makeDefault enablePan={false} minDistance={5} maxDistance={19} target={[0, -0.3, 0]} autoRotate autoRotateSpeed={0.22} />
+        <OrbitControls makeDefault enablePan={false} minDistance={5} maxDistance={19} target={[0, -0.55, 0]} autoRotate autoRotateSpeed={0.22} />
         <EffectComposer>
           <Bloom intensity={0.8} luminanceThreshold={0.22} luminanceSmoothing={0.3} />
           <Vignette eskil={false} offset={0.25} darkness={0.78} />
