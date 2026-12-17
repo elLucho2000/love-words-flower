@@ -85,7 +85,7 @@ function Petal({ geometry, texture, angle, radius, tilt, scale = 1, color = '#ff
     })
   }, [scale, delay])
   return (
-    <mesh ref={ref} geometry={geometry} position={[Math.cos(angle) * radius, 0, Math.sin(angle) * radius]} rotation={[tilt, -angle, angle]} scale={0.001}>
+    <mesh ref={ref} geometry={geometry} position={[Math.cos(angle) * radius, 0, Math.sin(angle) * radius]} rotation={[Math.PI / 2 - tilt * 0.22, angle, 0]} scale={0.001}>
       <meshStandardMaterial map={texture} color={color} transparent side={THREE.DoubleSide} roughness={0.72} metalness={0.04} alphaTest={0.035} />
     </mesh>
   )
