@@ -78,6 +78,16 @@ function makePetalGeometry(length = 1.35, width = 0.48) {
 
 function Petal({ geometry, texture, angle, radius, tilt, scale = 1, color = '#ffffff', delay = 0 }) {
   const ref = useRef()
+  // The geometry grows along its local +Y axis. Aim that axis radially outward
+  // and slightly upward so the petals form an open 3D cup around the flower core.
+  const orientation = useMemo(() => {
+    const direction = new THREE.Vector3(
+      Math.sin(angle) * Math.cos(tilt),
+      Math.sin(tilt),
+      Math.cos(angle) * Math.cos(tilt)
+    ).normalize()
+    return new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction)
+  }, [angle, tilt])
   useEffect(() => {
     if (!ref.current) return
     gsap.fromTo(ref.current.scale, { x: 0.001, y: 0.001, z: 0.001 }, {
@@ -85,7 +95,7 @@ function Petal({ geometry, texture, angle, radius, tilt, scale = 1, color = '#ff
     })
   }, [scale, delay])
   return (
-    <mesh ref={ref} geometry={geometry} position={[Math.cos(angle) * radius, 0, Math.sin(angle) * radius]} rotation={[Math.PI / 2 - tilt * 0.22, angle, 0]} scale={0.001}>
+    <mesh ref={ref} geometry={geometry} position={[Math.sin(angle) * radius, 0, Math.cos(angle) * radius]} quaternion={orientation} scale={0.001}>
       <meshStandardMaterial map={texture} color={color} transparent side={THREE.DoubleSide} roughness={0.72} metalness={0.04} alphaTest={0.035} />
     </mesh>
   )
@@ -159,7 +169,7 @@ function FlowerScene({ replay }) {
   const petals = useMemo(() => Array.from({ length: 72 }, (_, i) => ({
     angle: i * 2.399963,
     radius: 0.08 + (i % 3) * 0.025,
-    tilt: 0.92 + (i % 5) * 0.075,
+    tilt: 0.38 + (i % 5) * 0.065,
     scale: 0.78 + (i % 7) * 0.055,
     delay: 7.8 + i * 0.075,
     inner: i >= 48
@@ -226,7 +236,7 @@ export default function App() {
         key={replay}
         dpr={[1, 1.5]}
         gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
-        camera={{ position: [7.5, 14, 10.5], fov: 42, near: 0.1, far: 120 }}
+        camera={{ position: [7.5, 6.5, 10.5], fov: 42, near: 0.1, far: 120 }}
         onCreated={({ gl }) => { gl.setClearColor('#08040b', 1) }}
       >
         <color attach="background" args={['#08040b']} />
